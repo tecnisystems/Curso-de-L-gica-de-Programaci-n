@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Demo | Odoo Community Style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand d-flex align-items-center gap-2">
+      <span class="brand__dot"></span>
+      <span class="brand__name">Tienda Demo</span>
+    </div>
+    <nav class="d-flex align-items-center gap-3">
+      <a href="#hero" class="nav-link px-0">Inicio</a>
+      <a href="#products" class="nav-link px-0">Productos</a>
+      <a href="#about" class="nav-link px-0">Nosotros</a>
+      <button id="cart-toggle" class="btn btn-outline-primary btn-sm">Carrito <span id="cart-count" class="badge bg-primary ms-1">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <p class="text-uppercase fw-semibold text-primary mb-2 small">Stack friendly con Odoo</p>
+          <h1 class="display-5 fw-bold">Tu primera tienda web de prueba</h1>
+          <p class="lead text-muted">Layout y componentes parecidos a Website + Owl para que te familiarices con Odoo Community.</p>
+          <div class="d-flex gap-3 mt-4">
+            <a class="btn btn-primary btn-lg" href="#products">Ver catálogo</a>
+            <a class="btn btn-outline-primary btn-lg" href="#about">Cómo integrarlo</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero__panel">
+            <div>
+              <span class="label">Productos de ejemplo</span>
+              <strong class="fs-2">12</strong>
+            </div>
+            <div>
+              <span class="label">Carrito live</span>
+              <strong class="fs-2">SPA</strong>
+            </div>
+            <div>
+              <span class="label">UI</span>
+              <strong class="fs-2">Odoo-like</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="filters" class="filters container">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="search">Buscar</label>
+          <input type="search" id="search" class="form-control" placeholder="Busca por nombre o descripción">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="category">Categoría</label>
+          <select id="category" class="form-select">
+            <option value="all">Todas</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="sort">Ordenar</label>
+          <select id="sort" class="form-select">
+            <option value="name-asc">Nombre (A-Z)</option>
+            <option value="name-desc">Nombre (Z-A)</option>
+            <option value="price-asc">Precio (menor a mayor)</option>
+            <option value="price-desc">Precio (mayor a menor)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products container"></section>
+
+    <section id="about" class="about container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h2 class="card-title h4 mb-3">Cómo se parece a Odoo</h2>
+              <ul class="mb-0">
+                <li>Layout responsive tipo módulo website.</li>
+                <li>Mini motor de componentes (estado + render) inspirado en Owl.</li>
+                <li>Utiliza Bootstrap 5, similar al stack CSS de Odoo.</li>
+                <li>Separación de datos y vistas para acoplar a modelos.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h2 class="card-title h4 mb-3">Siguientes pasos</h2>
+              <ol class="mb-0">
+                <li>Exponer productos desde un endpoint Odoo (`/shop/product`).</li>
+                <li>Servir este bundle desde un módulo website (assets front-end).</li>
+                <li>Vincular checkout con `sale.order` y pagos.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="cart" class="cart shadow-lg">
+    <div class="cart__header">
+      <h3 class="mb-0">Carrito</h3>
+      <button id="cart-close" class="btn btn-light btn-sm">Cerrar</button>
+    </div>
+    <div id="cart-items" class="cart__items"></div>
+    <div class="cart__footer">
+      <div class="cart__summary">
+        <span>Total</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <button class="btn btn-primary w-100" id="checkout">Simular pago</button>
+    </div>
+  </aside>
+
+  <div class="toast-notice" id="toast">Producto añadido</div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
